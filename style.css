@@ -1,0 +1,112 @@
+:root {
+    --bg: #090014;
+    --magenta: #FF00FF;
+    --cyan: #00FFFF;
+    --orange: #FF9900;
+    --text: #E0E0E0;
+    --glass: rgba(26, 16, 60, 0.8);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Share Tech Mono', monospace;
+    overflow-x: hidden;
+}
+
+/* CRT Effects */
+.scanlines {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18,16,20,0) 50%, rgba(0,0,0,0.25) 50%);
+    background-size: 100% 4px;
+    z-index: 1000; pointer-events: none;
+}
+
+/* Navbar */
+.navbar {
+    position: fixed; top: 0; width: 100%; height: 60px;
+    background: rgba(9, 0, 20, 0.8); backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--cyan);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 5%; z-index: 500;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.nav-logo { font-family: 'Orbitron'; color: var(--cyan); font-weight: 900; }
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin-left: auto;
+    justify-content: flex-end;
+}
+.nav-links a { text-decoration: none; color: var(--text); transition: 0.3s; }
+.nav-links a:hover { color: var(--magenta); text-shadow: 0 0 10px var(--magenta); }
+
+/* Background Moving Grid */
+.grid-floor {
+    position: fixed; bottom: -100px; width: 200%; height: 500px;
+    background-image: linear-gradient(transparent 95%, var(--magenta) 95%), 
+                      linear-gradient(90deg, transparent 95%, var(--magenta) 95%);
+    background-size: 40px 40px;
+    transform: perspective(500px) rotateX(60deg) translateX(-25%);
+    mask-image: linear-gradient(to bottom, transparent, black);
+    opacity: 0.2; animation: moveGrid 10s linear infinite; z-index: -1;
+}
+
+@keyframes moveGrid {
+    from { transform: perspective(500px) rotateX(60deg) translateY(0) translateX(-25%); }
+    to { transform: perspective(500px) rotateX(60deg) translateY(40px) translateX(-25%); }
+}
+
+/* Sections */
+.hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.section { padding: 80px 10%; min-height: 80vh; }
+.section-title { font-family: 'Orbitron'; color: var(--cyan); text-align: center; margin-bottom: 3rem; font-size: 2.5rem; letter-spacing: 5px; }
+
+/* Glitch Effect */
+.glitch { font-family: 'Orbitron'; font-size: 6rem; font-weight: 900; position: relative; color: var(--text); }
+.glitch::before, .glitch::after {
+    content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.8;
+}
+.glitch::before { left: 2px; text-shadow: -2px 0 var(--magenta); clip: rect(44px, 450px, 56px, 0); animation: glitch-1 5s infinite linear alternate-reverse; }
+.glitch::after { left: -2px; text-shadow: -2px 0 var(--cyan); clip: rect(44px, 450px, 56px, 0); animation: glitch-2 5s infinite linear alternate-reverse; }
+
+@keyframes glitch-1 { 0% { clip: rect(10px, 9999px, 50px, 0); } 100% { clip: rect(80px, 9999px, 100px, 0); } }
+@keyframes glitch-2 { 0% { clip: rect(60px, 9999px, 90px, 0); } 100% { clip: rect(10px, 9999px, 30px, 0); } }
+
+/* Skills Diamond */
+.skills-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; }
+.diamond-icon {
+    width: 80px; height: 80px; border: 2px solid var(--magenta);
+    transform: rotate(45deg); display: flex; align-items: center; justify-content: center;
+    transition: 0.3s; background: rgba(255, 0, 255, 0.1);
+}
+.diamond-icon span { transform: rotate(-45deg); font-weight: bold; }
+.diamond-icon:hover { background: var(--magenta); color: black; box-shadow: 0 0 20px var(--magenta); transform: rotate(90deg) scale(1.1); }
+.diamond-icon:hover span { transform: rotate(-90deg); }
+
+/* Terminal Window */
+.terminal-container { background: var(--glass); border: 2px solid var(--cyan); box-shadow: 0 0 20px rgba(0,255,255,0.2); }
+.terminal-header { background: rgba(0,255,255,0.1); padding: 10px; display: flex; justify-content: space-between; border-bottom: 1px solid var(--cyan); }
+.terminal-dots { display: flex; gap: 8px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.pink { background: var(--magenta); } .cyan { background: var(--cyan); } .orange { background: var(--orange); }
+.terminal-body { padding: 2rem; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.project-item { border: 1px solid rgba(255, 255, 255, 0.1); padding: 20px; transition: 0.3s; }
+.project-item:hover { border-color: var(--cyan); background: rgba(0, 255, 255, 0.05); transform: translateY(-5px); }
+
+/* Buttons */
+.btn-primary {
+    background: transparent; border: 2px solid var(--cyan); color: var(--cyan);
+    padding: 15px 30px; cursor: pointer; transform: skewX(-12deg); transition: 0.2s;
+}
+.btn-primary:hover { background: var(--cyan); color: black; box-shadow: 0 0 20px var(--cyan); transform: skewX(0); }
+.btn-content { display: inline-block; transform: skewX(12deg); }
+.btn-primary:hover .btn-content { transform: skewX(0); }
+
+.footer { text-align: center; padding: 40px; border-top: 2px solid var(--magenta); margin-top: 100px; font-size: 0.8rem; }
